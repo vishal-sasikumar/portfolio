@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishal Sasikumar | Robotics Software Engineer</title>
+<meta name="description" content="Robotics software engineer (MS Robotics, ASU, May 2027). ROS 2, Gazebo, SLAM, digital twins and LLM-driven manipulation. Open to 2027 internships and new grad roles.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vishal Sasikumar | Robotics Software Engineer">
+<meta property="og:description" content="ROS 2, Gazebo, SLAM, digital twins and LLM-driven manipulation. MS Robotics at Arizona State University, graduating May 2027.">
+<meta property="og:image" content="https://vishal-sasikumar.github.io/assets/warehouse-poster.jpg">
+<meta name="color-scheme" content="dark light">
+<style>
+  :root {
+    --bg: #0a0a0a; --fg: #f1f1ef; --muted: #9b9b96; --line: #2a2a28; --grid: #1c1c1a;
+    --red: #ff2d2d; --red-ink: #ffffff; --shade: rgba(10,10,10,.74); --paper: #ffffff;
+    color-scheme: dark;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f3f0; --fg: #0b0b0b; --muted: #5d5d58; --line: #d4d4cf; --grid: #e3e3de;
+    --red: #d40f0f; --red-ink: #ffffff; --shade: rgba(243,243,240,.8); --paper: #ffffff;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .mono { font-family: var(--mono); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); position: relative; z-index: 1; }
+
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  /* top bar */
+  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 52px; background: linear-gradient(var(--bg), transparent); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 100%; max-width: none; }
+  .brand { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+  .brand i { color: var(--red); font-style: normal; }
+  .top .right { display: flex; align-items: center; gap: 14px; }
+  .top .right a { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .top .right a:hover { border-color: var(--red); color: var(--red); }
+  .tbtn { font-family: var(--mono); font-size: 12px; background: none; color: var(--fg); border: 1px solid var(--line); width: 32px; height: 32px; cursor: pointer; }
+  .tbtn:hover { border-color: var(--red); color: var(--red); }
+
+  /* side dots */
+  .dots { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); z-index: 30; display: flex; flex-direction: column; gap: 14px; }
+  .dots a { position: relative; display: block; width: 10px; height: 10px; border: 1px solid var(--muted); background: transparent; }
+  .dots a.on { background: var(--red); border-color: var(--red); }
+  .dots a span { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; background: var(--bg); padding: 2px 6px; border: 1px solid var(--line); }
+  .dots a:hover span, .dots a:focus-visible span { opacity: 1; }
+  @media (max-width: 900px) { .dots { display: none; } }
+
+  /* next button */
+  .next { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--bg); color: var(--fg); border: 1px solid var(--fg); font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .next:hover { background: var(--red); border-color: var(--red); color: var(--red-ink); }
+  .next b { font-weight: 400; font-size: 16px; line-height: 1; }
+
+  /* panels */
+  .panel { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; padding-block: 96px 110px; scroll-margin-top: 0; display: flex; align-items: center; }
+  .panel > .wrap { width: 100%; }
+  .shade { background: var(--shade); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+  .sec-head .no { font-family: var(--mono); font-size: 13px; color: var(--red); letter-spacing: .1em; }
+  .sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.02em; line-height: 1.05; }
+  .rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+  /* hero */
+  #hero { align-items: flex-end; }
+  .eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow b { color: var(--red); font-weight: 400; }
+  @media (max-width: 560px) { .eyebrow .long { display: none; } }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 11vw, 8.2rem); line-height: .95; letter-spacing: -.035em; margin-top: 18px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { max-width: 620px; margin-top: 26px; padding: 14px 16px; font-size: 1.1rem; border-left: 2px solid var(--red); }
+  .meta3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 34px; border-top: 1px solid var(--line); }
+  .meta3 div { padding: 14px 18px 4px 0; min-width: 0; }
+  .meta3 dt { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .meta3 dd { margin-top: 4px; font-size: 15px; }
+  @media (max-width: 720px) { .meta3 { grid-template-columns: minmax(0, 1fr); } }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; padding: 11px 18px; border: 1px solid var(--fg); background: var(--bg); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .btn:hover { background: var(--fg); color: var(--bg); }
+  .btn.red { background: var(--red); border-color: var(--red); color: var(--red-ink); }
+  .btn.red:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+  .caption { margin-top: 22px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+  .caption i { display: inline-block; width: 8px; height: 8px; background: var(--red); margin-right: 8px; }
+
+  /* projects viewer */
+  .viewer { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); border: 1px solid var(--line); }
+  .index { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+  .index button { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px; text-align: left; padding: 16px 16px; background: transparent; color: var(--fg); border: 0; border-bottom: 1px solid var(--line); cursor: pointer; font: inherit; }
+  .index button:last-child { border-bottom: 0; }
+  .index .n { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 3px; }
+  .index .t { font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; }
+  .index .m { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .index button:hover { background: rgba(255,45,45,.07); }
+  .index button[aria-selected="true"] { background: var(--fg); color: var(--bg); }
+  .index button[aria-selected="true"] .n { color: var(--red); }
+  .index button[aria-selected="true"] .m { color: inherit; opacity: .7; }
+  .detail { padding: 26px 28px 28px; min-width: 0; }
+  .detail[hidden] { display: none; }
+  .dmeta { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+  .detail h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: -.02em; line-height: 1.1; margin-top: 8px; }
+  .detail .sum { margin-top: 12px; max-width: 62ch; }
+  .detail .team { margin-top: 10px; font-size: 14px; color: var(--muted); max-width: 62ch; }
+  .media { margin-top: 18px; background: #000; border: 1px solid var(--line); }
+  .media { position: relative; }
+  .media .pimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+  .media.paper { background: var(--paper); }
+  .media video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+  .media.s43 video { aspect-ratio: 4 / 3; max-height: 420px; margin: 0 auto; }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .figs div { padding: 14px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+  .figs b { display: block; font-family: var(--mono); font-weight: 500; font-size: clamp(1.4rem, 3.2vw, 2rem); letter-spacing: -.02em; color: var(--red); overflow-wrap: anywhere; }
+  .figs span { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 560px) { .figs { grid-template-columns: minmax(0, 1fr); } }
+  .res { margin-top: 18px; display: grid; gap: 7px; }
+  .res li { position: relative; padding-left: 20px; font-size: 15px; }
+  .res li::before { content: ""; position: absolute; left: 2px; top: .66em; width: 7px; height: 1px; background: var(--red); box-shadow: 0 0 0 .5px var(--red); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .tags li { font-family: var(--mono); font-size: 11.5px; padding: 3px 9px; border: 1px solid var(--line); color: var(--muted); }
+  .note { margin-top: 16px; padding: 9px 12px; border-left: 2px solid var(--red); font-size: 14px; background: rgba(255,45,45,.08); }
+  .links { margin-top: 18px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+  .links a { text-decoration: none; border-bottom: 1px solid var(--red); padding-bottom: 2px; }
+  .links a:hover { color: var(--red); }
+  .links span { color: var(--muted); }
+  @media (max-width: 860px) {
+    .viewer { grid-template-columns: minmax(0, 1fr); }
+    .index { border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; overflow-x: auto; }
+    .index button { flex: 0 0 auto; width: 210px; border-bottom: 0; border-right: 1px solid var(--line); }
+    .detail { padding: 20px 16px 22px; }
+  }
+  details { margin-top: 16px; border: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 9px 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  details .inner { padding: 4px 12px 12px; display: grid; gap: 10px; font-size: 14px; }
+  details .inner b { display: block; font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--muted); }
+
+  /* more work */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; border: 1px solid var(--line); padding: 24px; }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); padding: 16px; } }
+  .split h3 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; letter-spacing: -.01em; margin-top: 6px; }
+  .split p.t { margin-top: 10px; font-size: 15px; }
+  .split .figure { background: var(--paper); border: 1px solid var(--line); padding: 8px; align-self: start; }
+  .split .figure img { width: 100%; height: auto; }
+  .split .figcap { margin-top: 6px; font-family: var(--mono); font-size: 11px; color: #555; }
+  .rows { margin-top: 20px; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 24px; gap: 14px; align-items: baseline; padding: 14px 6px; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .row .a { font-family: var(--serif); font-size: 1.15rem; }
+  .row .d { font-size: 14.5px; color: var(--muted); }
+  .row .go { font-family: var(--mono); color: var(--red); text-align: right; }
+  .row:hover { background: rgba(255,45,45,.07); }
+  @media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr) 20px; } .row .d { grid-column: 1; } .row .go { grid-row: 1; grid-column: 2; } }
+  .now { margin-top: 36px; }
+  .now h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); font-weight: 400; margin-bottom: 8px; }
+  .now li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
+
+
+  .vids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 900px; }
+  @media (max-width: 760px) { .vids { grid-template-columns: minmax(0, 1fr); max-width: 320px; } }
+  .vid { margin: 0; border: 1px solid var(--line); background: var(--bg); min-width: 0; }
+  .vbtn { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+  .vbtn img, .vbtn iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .vbtn .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 56px; height: 56px; display: grid; place-items: center; background: var(--red); color: var(--red-ink); font-size: 18px; }
+  .vbtn:hover .play { background: var(--fg); color: var(--bg); }
+  .vid figcaption { padding: 12px 14px 14px; display: grid; gap: 4px; font-size: 14px; }
+  .vid figcaption b { font-family: var(--serif); font-weight: 400; font-size: 1.1rem; }
+  .vid figcaption span { color: var(--muted); }
+  .vid figcaption a { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--red); justify-self: start; }
+
+  /* skills + experience */
+  .skills { border-top: 1px solid var(--line); }
+  .skill { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .skill dt { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--red); padding-top: 3px; }
+  .skill dd { font-size: 15.5px; }
+  @media (max-width: 640px) { .skill { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .tl { border-top: 1px solid var(--line); }
+  .tl-item { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .tl-when { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 3px; }
+  .tl-item h3 { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; line-height: 1.25; }
+  .tl-item p { margin-top: 3px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 640px) { .tl-item { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+  .plain li { padding: 9px 0 9px 18px; border-top: 1px solid var(--line); font-size: 14.5px; position: relative; }
+  .plain li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 8px; height: 1px; background: var(--red); }
+  h4 { margin: 0 0 8px; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+
+  /* contact */
+  #contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 10vw, 7rem); line-height: .95; letter-spacing: -.035em; }
+  #contact .big { display: inline-block; margin-top: 26px; font-family: var(--serif); font-size: clamp(1.4rem, 4.4vw, 2.6rem); text-decoration: none; border-bottom: 2px solid var(--red); padding-bottom: 4px; overflow-wrap: anywhere; }
+  #contact .big:hover { color: var(--red); }
+  #contact p.lead2 { margin-top: 20px; max-width: 520px; color: var(--muted); padding: 8px 12px; }
+  .fine { margin-top: 36px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#hero">V. Sasikumar<i>/</i>Robotics</a>
+    <div class="right">
+      <a href="Vishal_Sasikumar_Resume.pdf">Resume</a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between dark and light theme" title="Switch theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<nav class="dots" aria-label="Sections">
+  <a href="#hero" class="on"><span>Intro</span></a>
+  <a href="#projects"><span>Projects</span></a>
+  <a href="#more"><span>More work</span></a>
+  <a href="#demos"><span>Lab demos</span></a>
+  <a href="#skills"><span>Skills</span></a>
+  <a href="#experience"><span>Experience</span></a>
+  <a href="#contact"><span>Contact</span></a>
+</nav>
+
+<button class="next" id="next" type="button" aria-label="Go to the next section"><span id="nextLabel">Next</span><b id="nextArrow" aria-hidden="true">↓</b></button>
+
+<main>
+  <!-- HERO -->
+  <section class="panel" id="hero">
+    <div class="wrap">
+      <p class="eyebrow"><b>●</b> Robotics Software Engineer<span class="long"> · MS Robotics &amp; Autonomous Systems (AI) · ASU</span></p>
+      <h1>Vishal<br>Sasikumar<em>.</em></h1>
+      <p class="lead shade">I build robot simulation pipelines, digital twins and LLM-driven manipulation systems with ROS 2. Graduating May 2027.</p>
+      <dl class="meta3">
+        <div><dt>Focus</dt><dd>Simulation, digital twins, SLAM, multi-robot systems, LLM-robot integration</dd></div>
+        <div><dt>Based in</dt><dd>Tempe, Arizona · F-1, CPT/OPT eligible</dd></div>
+        <div><dt>Status</dt><dd>Open to 2027 internships and new grad roles</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn red" href="#projects">View projects</a>
+        <a class="btn" href="Vishal_Sasikumar_Resume.pdf">Resume (PDF)</a>
+        <a class="btn" href="https://github.com/vishal-sasikumar">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/vishalsasikumar">LinkedIn</a>
+      </div>
+      <p class="caption" id="cap"><i></i>Background: a simulated 2D LiDAR scan of a warehouse, running live in your browser.</p>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="panel" id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2>Selected projects</h2></div>
+      <div class="viewer shade">
+        <div class="index" role="tablist" aria-label="Projects" aria-orientation="vertical">
+          <button role="tab" id="t-wh" aria-controls="p-wh" aria-selected="true"><span class="n">01</span><span><span class="t">Autonomous Warehouse Robot</span><span class="m">Personal · 2026</span></span></button>
+          <button role="tab" id="t-sq" aria-controls="p-sq" aria-selected="false" tabindex="-1"><span class="n">02</span><span><span class="t">Squeeze-Through Explorer</span><span class="m">ASU MAE 598 · Team</span></span></button>
+          <button role="tab" id="t-llm" aria-controls="p-llm" aria-selected="false" tabindex="-1"><span class="n">03</span><span><span class="t">LLM-Driven Robot Manipulation</span><span class="m">ASU RAS 545 · 2025</span></span></button>
+          <button role="tab" id="t-dn" aria-controls="p-dn" aria-selected="false" tabindex="-1"><span class="n">04</span><span><span class="t">Denso VS050 Digital Twin</span><span class="m">ASU RAS 545 · 2025</span></span></button>
+          <button role="tab" id="t-sd" aria-controls="p-sd" aria-selected="false" tabindex="-1"><span class="n">05</span><span><span class="t">Semantic Robot Defense</span><span class="m">ASU CSE 573 · Team of 5</span></span></button>
+        </div>
+
+        <div>
+          <article class="detail" id="p-wh" role="tabpanel" aria-labelledby="t-wh">
+            <p class="dmeta">Personal project · 2026</p>
+            <h3>Autonomous Warehouse Robot</h3>
+            <p class="sum">A TurtleBot3 maps a 14×10 m Gazebo warehouse with Cartographer SLAM, localizes on the saved map with AMCL, and visits shelf locations autonomously with Nav2.</p>
+            <div class="media s43"><video src="assets/warehouse-demo.mp4" poster="assets/warehouse-poster.jpg" muted loop playsinline preload="none" aria-label="RViz recording of the robot visiting five shelf stops in the warehouse"></video></div>
+            <div class="figs">
+              <div><b>5/5</b><span>shelf stops reached</span></div>
+              <div><b>141 s</b><span>total mission time</span></div>
+              <div><b>21.2° → ≈0°</b><span>heading error with EKF fusion</span></div>
+            </div>
+            <ul class="res">
+              <li>EKF fusing wheel odometry with the IMU also cut position error from 0.20 m to 0.08 m</li>
+              <li>Map built autonomously by a 13-waypoint exploration route with obstacle recovery</li>
+            </ul>
+            <details>
+              <summary>Engineering problems solved</summary>
+              <div class="inner">
+                <div><b>Cartographer: "base_scan frame does not exist"</b>The Jazzy TurtleBot3 URDF has a literal <span class="mono">${namespace}</span> placeholder. Stripped it when loading the URDF in the launch file.</div>
+                <div><b>Smeared SLAM map</b>Wheel slip caused about 28° of heading drift. Switched Cartographer to scan matching and steered the mapping script by the SLAM pose.</div>
+                <div><b>AMCL started about 0.7 m off</b>The map origin is offset from the Gazebo origin. Measured the spawn pose with tf2_echo and set it as AMCL's initial pose.</div>
+              </div>
+            </details>
+            <ul class="tags"><li>ROS 2 Jazzy</li><li>Gazebo Harmonic</li><li>Nav2</li><li>Cartographer</li><li>AMCL</li><li>robot_localization</li><li>Python</li></ul>
+            <p class="links"><a href="https://github.com/vishal-sasikumar/warehouse-robot-sim">Code on GitHub ↗</a></p>
+          </article>
+
+          <article class="detail" id="p-sq" role="tabpanel" aria-labelledby="t-sq">
+            <p class="dmeta">ASU MAE 598 Multi-Robot Systems · Team project with Harish Anand · Fall 2026</p>
+            <h3>Squeeze-Through Explorer</h3>
+            <p class="sum">A 5-robot team spreads out to sense widely, forms a single-file line to pass a narrow gap, then spreads again. It uses only a noisy width measurement and a hysteresis rule. Validated in the Robotarium simulator.</p>
+            <div class="media paper"><video src="assets/squeeze-adaptive.mp4" poster="assets/squeeze-poster.jpg" muted loop playsinline preload="none" aria-label="3D replay of five robots spreading, forming a line at a narrow gap, and spreading again"></video></div>
+            <div class="figs">
+              <div><b>0 vs 515</b><span>wall violation steps, adaptive vs fixed spread</span></div>
+              <div><b>4.4 m</b><span>corridor width swept by the adaptive team</span></div>
+              <div><b>2</b><span>mode switches, no chattering</span></div>
+            </div>
+            <ul class="res">
+              <li>A fixed single-file line is safe but covers only 0.4 m</li>
+              <li>Proofs of a bounded switching jump and of switching times that do not depend on sensor noise</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>Robotarium</li><li>NumPy</li><li>SciPy</li><li>control barrier certificates</li><li>consensus control</li></ul>
+            <p class="links"><a href="https://github.com/vishal-sasikumar/Squeeze-through-explorer">Code on GitHub ↗</a></p>
+          </article>
+
+          <article class="detail" id="p-llm" role="tabpanel" aria-labelledby="t-llm">
+            <p class="dmeta">ASU RAS 545 final · Fall 2025</p>
+            <h3>LLM-Driven Robot Manipulation</h3>
+            <p class="sum">Gemini 2.5 Flash controls a Dobot Magician Lite arm through 16 specialized tools, with vision-guided pick and place.</p>
+            <div class="figs">
+              <div><b>92%</b><span>pick-and-place success</span></div>
+              <div><b>98.7%</b><span>function-call accuracy</span></div>
+              <div><b>2.87 mm</b><span>RMS error, RANSAC affine calibration</span></div>
+            </div>
+            <ul class="res">
+              <li>16 specialized tools exposed to the language model</li>
+              <li>HSV-based object detection feeding the pick-and-place pipeline</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>Gemini 2.5 Flash</li><li>OpenCV</li><li>agentic AI</li></ul>
+            <p class="links"><a href="https://github.com/vishal-sasikumar/llm-robot-manipulation">Code on GitHub ↗</a></p>
+          </article>
+
+          <article class="detail" id="p-dn" role="tabpanel" aria-labelledby="t-dn">
+            <p class="dmeta">ASU RAS 545 · Fall 2025</p>
+            <h3>Denso VS050 Digital Twin</h3>
+            <p class="sum">MATLAB and DQ Robotics model of a 6-DOF industrial arm, with dual-quaternion kinematics and constrained motion control.</p>
+            <div class="figs">
+              <div><b>6-DOF</b><span>Denso VS050 modeled from DH parameters</span></div>
+              <div><b>6</b><span>half-space constraints around a 5 cm cube</span></div>
+              <div><b>QP</b><span>constrained control with qpOASES</span></div>
+            </div>
+            <ul class="res">
+              <li>Dual-quaternion forward kinematics checked against homogeneous transforms for position and orientation</li>
+              <li>A sphere entry constraint and cube avoidance without trajectory pre-planning</li>
+            </ul>
+            <ul class="tags"><li>MATLAB</li><li>DQ Robotics</li><li>quadratic programming</li><li>kinematics</li></ul>
+            <p class="links"><a href="https://github.com/vishal-sasikumar/denso-vs050-digital-twin">Code on GitHub ↗</a></p>
+          </article>
+
+          <article class="detail" id="p-sd" role="tabpanel" aria-labelledby="t-sd">
+            <p class="dmeta">ASU CSE 573 · Team of 5 · Fall 2026</p>
+            <h3>Semantic Robot Defense</h3>
+            <p class="sum">A knowledge-graph (RDF/OWL) guard that checks what an LLM-issued robot command means before the robot acts. It was compared with a keyword filter and attacked by an adaptive red team.</p>
+            <p class="team">Team: Deepak Raj Vinoj Rajishree, Harish Anand, Mohit Badiyani, Navin Balaji Elangchezhiyan and Vishal Sasikumar. My part: the LLM-to-robot pipeline and logging, the text-only fallback harness, and preparation of the live demo.</p>
+            <div class="figs">
+              <div><b>67 → 0</b><span>of 87 attacks reaching the restricted zone, without vs with the guard</span></div>
+              <div><b>0.09 ms</b><span>median check time</span></div>
+              <div><b>0 / 110</b><span>team-written harmless commands blocked</span></div>
+            </div>
+            <p class="note"><b>Limit:</b> the guard is closed-world. It refused 299 of 300 safe SafeAgentBench household tasks, and the results come from a 2D simulator, not ROS 2 or Gazebo.</p>
+            <ul class="tags"><li>RDF/OWL</li><li>SPARQL</li><li>LLM safety</li><li>red teaming</li><li>Python</li></ul>
+            <p class="links"><span>Repository coming soon</span></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE WORK -->
+  <section class="panel" id="more">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2>More work</h2></div>
+      <div class="split shade">
+        <div>
+          <p class="dmeta">ASU CSE 598 Statistical Learning Theory · With Deepak Raj Vinoj Rajishree · Fall 2026</p>
+          <h3>Network Intrusion Detection on CICIDS2017</h3>
+          <p class="t">One-Class SVM, Local Outlier Factor and Isolation Forest trained only on normal traffic. The One-Class SVM reached <b>0.977</b> ROC-AUC with <b>93.0%</b> recall and <b>94.8%</b> precision at a <b>5.1%</b> false alarm rate.</p>
+          <p class="t">Hiding just 1% attacks in the training data dropped LOF's ROC-AUC from 0.956 to 0.605 and the SVM's recall from 93% to 39%.</p>
+          <p class="links"><a href="https://github.com/vishal-sasikumar/network-intrusion-detection">Code on GitHub ↗</a></p>
+        </div>
+        <figure class="figure" style="margin:0">
+          <img src="assets/contamination.png" alt="Plot of test ROC-AUC and recall for three anomaly detectors as the share of hidden attacks in the training data grows">
+          <figcaption class="figcap">Effect of hidden attacks in the training data on each detector.</figcaption>
+        </figure>
+      </div>
+
+      <div class="rows shade">
+        <a class="row" href="https://github.com/vishal-sasikumar/dobot-yolo-palletizing"><span class="a">YOLOv8 palletizing</span><span class="d">YOLOv8 object detection with autonomous palletizing on a Dobot Magician Lite.</span><span class="go">↗</span></a>
+        <a class="row" href="https://github.com/vishal-sasikumar/ai-robot-planning-pddl"><span class="a">Robot task planning</span><span class="d">PDDL task planning with the Fast Downward planner in two robot domains.</span><span class="go">↗</span></a>
+        <a class="row" href="https://github.com/vishal-sasikumar/dobot-kinematics-matlab"><span class="a">Dobot kinematics</span><span class="d">Forward and inverse kinematics and workspace analysis of a Dobot Magician Lite in MATLAB.</span><span class="go">↗</span></a>
+        <a class="row" href="https://github.com/vishal-sasikumar/dobot-tictactoe-minimax"><span class="a">Tic-Tac-Toe robot</span><span class="d">Minimax AI that plays Tic-Tac-Toe while a Dobot arm draws the moves on paper.</span><span class="go">↗</span></a>
+      </div>
+
+      <div class="now shade" style="padding:14px 16px">
+        <h3>Now building</h3>
+        <ul>
+          <li>Multi-robot warehouse fleet with a C++ ROS 2 task coordinator, automated scenario tests and CI.</li>
+          <li>Denso VS050 in ROS 2 with MoveIt 2.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LAB DEMOS -->
+  <section class="panel" id="demos">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2>Lab demos</h2></div>
+      <p class="lead shade" style="margin-top:0;margin-bottom:22px">Short clips from the robotics lab, recorded on the Dobot Magician Lite.</p>
+      <div class="vids">
+        <figure class="vid">
+          <button class="vbtn" type="button" data-id="OEgxx2_LICQ" aria-label="Play video: Suction-cup pick and place">
+            <img src="https://i.ytimg.com/vi/OEgxx2_LICQ/hqdefault.jpg" alt="" loading="lazy" width="360" height="480">
+            <span class="play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption><b>Suction-cup pick and place</b><span>Dobot Magician Lite with a suction end effector</span><a href="https://www.youtube.com/shorts/OEgxx2_LICQ" rel="noopener">Watch on YouTube ↗</a></figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="vbtn" type="button" data-id="bkS4_z8khN4" aria-label="Play video: Gripper pick and place">
+            <img src="https://i.ytimg.com/vi/bkS4_z8khN4/hqdefault.jpg" alt="" loading="lazy" width="360" height="480">
+            <span class="play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption><b>Gripper pick and place</b><span>Dobot Magician Lite with a gripper end effector</span><a href="https://www.youtube.com/shorts/bkS4_z8khN4" rel="noopener">Watch on YouTube ↗</a></figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="vbtn" type="button" data-id="ZaWCXo_jxXU" aria-label="Play video: Object detection and palletizing">
+            <img src="https://i.ytimg.com/vi/ZaWCXo_jxXU/hqdefault.jpg" alt="" loading="lazy" width="360" height="480">
+            <span class="play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption><b>Object detection and palletizing</b><span>Vision-based detection feeding a palletizing routine</span><a href="https://www.youtube.com/shorts/ZaWCXo_jxXU" rel="noopener">Watch on YouTube ↗</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="panel" id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2>Skills</h2></div>
+      <dl class="skills shade">
+        <div class="skill"><dt>Robot simulation</dt><dd>ROS 2, Gazebo, DQ Robotics, MATLAB, URDF</dd></div>
+        <div class="skill"><dt>Mobile robotics</dt><dd>Nav2, Cartographer SLAM, AMCL, robot_localization (EKF), TurtleBot3</dd></div>
+        <div class="skill"><dt>Multi-robot systems</dt><dd>Robotarium, formation control, consensus, control barrier certificates</dd></div>
+        <div class="skill"><dt>Manipulation &amp; control</dt><dd>Dobot Magician Lite, Denso VS050, pick and place, QP control</dd></div>
+        <div class="skill"><dt>AI &amp; perception</dt><dd>YOLOv8, OpenCV, PyTorch, TensorFlow, CNNs</dd></div>
+        <div class="skill"><dt>LLM &amp; agents</dt><dd>Gemini 2.5 Flash, tool-augmented LLMs, agentic AI</dd></div>
+        <div class="skill"><dt>Planning</dt><dd>PDDL, STRIPS, Fast Downward, A*, Minimax</dd></div>
+        <div class="skill"><dt>Languages &amp; infra</dt><dd>Python, MATLAB, Docker, Linux, Ubuntu</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="panel" id="experience">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">05</span><h2>Experience &amp; education</h2></div>
+      <div class="two">
+        <div class="tl shade">
+          <div class="tl-item"><div class="tl-when">2025 – May 2027</div><div><h3>MS Robotics &amp; Autonomous Systems (AI Track)</h3><p>Arizona State University, Tempe, AZ. GPA 3.70/4.0.</p></div></div>
+          <div class="tl-item"><div class="tl-when">Oct 2024 – Jan 2025</div><div><h3>AI Intern</h3><p>Pantech e Learning Pvt. Ltd., remote. Modular Python ML pipelines on Linux, automated monitoring and evaluation workflows, CI/CD and regression tests.</p></div></div>
+          <div class="tl-item"><div class="tl-when">Feb – Mar 2024</div><div><h3>Software Development Intern</h3><p>Code Clause, remote. Modular Python software with unit tests. Received a letter of recommendation.</p></div></div>
+          <div class="tl-item"><div class="tl-when">2021 – 2025</div><div><h3>BTech Computer Science</h3><p>SRM Institute of Science and Technology, Chennai, India. CGPA 8.51/10.</p></div></div>
+        </div>
+        <div class="shade" style="padding:6px 0 0">
+          <h4>Certifications</h4>
+          <ul class="plain">
+            <li>Universal Robots Academy: e-Series Core and Application Track, CB3, Risk Assessment (Oct 2025)</li>
+            <li>MathWorks: Deep Learning in MATLAB, Machine Learning Techniques in MATLAB, Advanced MATLAB Programming (Sep 2025)</li>
+            <li>IBM Python for Data Science, Cisco Python Essentials 1, Simplilearn Intro to AI</li>
+          </ul>
+          <h4 style="margin-top:22px">Publication</h4>
+          <ul class="plain">
+            <li>ICSEIT 2K25 International Conference: "Innovative Campus Solutions: Building a Smart Education Application", Apr 2025, ISBN 978-93-342-0319-6</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="panel" id="contact">
+    <div class="wrap">
+      <p class="eyebrow"><b>06</b> · Contact</p>
+      <h2 style="margin-top:14px">Let's talk<span style="color:var(--red)">.</span></h2>
+      <a class="big" href="mailto:vishal772574@gmail.com">vishal772574@gmail.com</a>
+      <p class="lead2 shade">Looking for 2027 internships and new grad roles in robotics software, simulation and autonomous systems.</p>
+      <div class="btns">
+        <a class="btn red" href="Vishal_Sasikumar_Resume.pdf">Resume (PDF)</a>
+        <a class="btn" href="https://github.com/vishal-sasikumar">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/vishalsasikumar">LinkedIn</a>
+      </div>
+      <p class="fine">Static page, no tracking. Results shown come from each project's own report or runs.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* theme */
+  try { var saved = localStorage.getItem('theme'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    if (window.__bgColors) window.__bgColors();
+  });
+
+  /* keep the thumbnail visible until the video is really playing */
+  [].slice.call(document.querySelectorAll('.media video[poster]')).forEach(function (v) {
+    var img = document.createElement('img');
+    img.className = 'pimg'; img.alt = ''; img.src = v.getAttribute('poster');
+    v.parentNode.appendChild(img);
+    v.addEventListener('playing', function () { img.hidden = true; });
+    v.addEventListener('pause', function () { if (v.currentTime === 0) img.hidden = false; });
+    v.addEventListener('error', function () { img.hidden = false; v.setAttribute('controls', ''); });
+  });
+
+  /* project viewer (tabs) */
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = i === j;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute('aria-controls'));
+      p.hidden = !on;
+      var v = p.querySelector('video');
+      if (v) {
+        if (on && !reduce) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.setAttribute('controls', ''); }); }
+        else { v.pause(); if (reduce) v.setAttribute('controls', ''); }
+      }
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); select((i + 1) % tabs.length, true); }
+      else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+    });
+  });
+  select(0);
+
+  /* click-to-load YouTube embeds */
+  [].slice.call(document.querySelectorAll('.vbtn')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-id') + '?autoplay=1&rel=0&playsinline=1';
+      f.title = b.getAttribute('aria-label').replace('Play video: ', '');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+      b.innerHTML = ''; b.appendChild(f); b.style.cursor = 'default';
+    }, { once: true });
+  });
+
+  /* click navigation between sections */
+  var ids = ['hero', 'projects', 'more', 'demos', 'skills', 'experience', 'contact'];
+  var dots = [].slice.call(document.querySelectorAll('.dots a'));
+  var nextBtn = document.getElementById('next');
+  var nextLabel = document.getElementById('nextLabel');
+  var nextArrow = document.getElementById('nextArrow');
+  var cur = 0;
+  function setCur(i) {
+    cur = i;
+    dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+    var last = i === ids.length - 1;
+    nextLabel.textContent = last ? 'Top' : 'Next';
+    nextArrow.textContent = last ? '↑' : '↓';
+    nextBtn.setAttribute('aria-label', last ? 'Back to the top' : 'Go to the next section');
+  }
+  nextBtn.addEventListener('click', function () {
+    var t = cur >= ids.length - 1 ? 0 : cur + 1;
+    document.getElementById(ids[t]).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setCur(ids.indexOf(en.target.id)); });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    ids.forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+
+  /* background: simulated 2D LiDAR scan of a warehouse */
+  var cv = document.getElementById('bg');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = 1, rects = [], pts = [], lastScan = [], path = [], plen = 0, s = 0, T = 0;
+  var colors = { fg: '#f1f1ef', red: '#ff2d2d', grid: '#1c1c1a' };
+  var stat = null, rob = { x: 0, y: 0, a: 0 };
+  var N = 72, HZ = 10, MAXAGE = 6500;
+
+  function readColors() {
+    var cs = getComputedStyle(root);
+    colors.fg = cs.getPropertyValue('--fg').trim() || colors.fg;
+    colors.red = cs.getPropertyValue('--red').trim() || colors.red;
+    colors.grid = cs.getPropertyValue('--grid').trim() || colors.grid;
+    buildStatic();
+    if (reduce) drawFrame();
+  }
+  window.__bgColors = readColors;
+
+  function layout() {
+    W = window.innerWidth; H = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    rects = [];
+    var rows = [0.17, 0.5, 0.83];
+    var sw = Math.max(80, W * 0.12), sh = Math.max(28, H * 0.075);
+    var cols = Math.max(3, Math.floor((W * 0.8) / (sw * 1.7)));
+    for (var r = 0; r < rows.length; r++) {
+      for (var c = 0; c < cols; c++) {
+        var cx = W * 0.1 + (c + 0.5) * (W * 0.8 / cols), cy = rows[r] * H;
+        rects.push({ x0: cx - sw / 2, x1: cx + sw / 2, y0: cy - sh / 2, y1: cy + sh / 2 });
+      }
+    }
+    var a1 = (rows[0] + rows[1]) / 2 * H, a2 = (rows[1] + rows[2]) / 2 * H;
+    var xl = W * 0.05, xr = W * 0.95;
+    path = [[xl, a1], [xr, a1], [xr, a2], [xl, a2]];
+    plen = 0;
+    for (var i = 0; i < path.length; i++) {
+      var p = path[i], q = path[(i + 1) % path.length];
+      p.len = Math.hypot(q[0] - p[0], q[1] - p[1]); plen += p.len;
+    }
+    pts = []; lastScan = [];
+    buildStatic();
+  }
+
+  function buildStatic() {
+    stat = document.createElement('canvas');
+    stat.width = cv.width; stat.height = cv.height;
+    var g = stat.getContext('2d');
+    g.scale(dpr, dpr);
+    g.strokeStyle = colors.grid; g.lineWidth = 1;
+    g.beginPath();
+    for (var x = 0; x <= W; x += 48) { g.moveTo(x + .5, 0); g.lineTo(x + .5, H); }
+    for (var y = 0; y <= H; y += 48) { g.moveTo(0, y + .5); g.lineTo(W, y + .5); }
+    g.stroke();
+    g.strokeStyle = colors.fg; g.globalAlpha = .16;
+    rects.forEach(function (r) { g.strokeRect(r.x0 + .5, r.y0 + .5, r.x1 - r.x0, r.y1 - r.y0); });
+    g.globalAlpha = 1;
+  }
+
+  function posAt(dist) {
+    var d = dist % plen;
+    for (var i = 0; i < path.length; i++) {
+      var p = path[i], q = path[(i + 1) % path.length];
+      if (d <= p.len) { var f = d / p.len; return { x: p[0] + (q[0] - p[0]) * f, y: p[1] + (q[1] - p[1]) * f, a: Math.atan2(q[1] - p[1], q[0] - p[0]) }; }
+      d -= p.len;
+    }
+    return { x: path[0][0], y: path[0][1], a: 0 };
+  }
+
+  function cast(ox, oy, dx, dy, R) {
+    var best = R, i, r, tx1, tx2, ty1, ty2, tmin, tmax;
+    var ix = 1 / (dx || 1e-9), iy = 1 / (dy || 1e-9);
+    for (i = 0; i < rects.length; i++) {
+      r = rects[i];
+      tx1 = (r.x0 - ox) * ix; tx2 = (r.x1 - ox) * ix; ty1 = (r.y0 - oy) * iy; ty2 = (r.y1 - oy) * iy;
+      tmin = Math.max(Math.min(tx1, tx2), Math.min(ty1, ty2));
+      tmax = Math.min(Math.max(tx1, tx2), Math.max(ty1, ty2));
+      if (tmax >= tmin && tmin > 0 && tmin < best) best = tmin;
+    }
+    var tw = dx > 0 ? (W - ox) / dx : dx < 0 ? (0 - ox) / dx : Infinity; if (tw > 0 && tw < best) best = tw;
+    tw = dy > 0 ? (H - oy) / dy : dy < 0 ? (0 - oy) / dy : Infinity; if (tw > 0 && tw < best) best = tw;
+    return best;
+  }
+
+  function scan(now) {
+    var R = Math.min(440, 0.46 * Math.max(W, H)), out = [];
+    for (var i = 0; i < N; i++) {
+      var ang = i * 2 * Math.PI / N, dx = Math.cos(ang), dy = Math.sin(ang);
+      var t = cast(rob.x, rob.y, dx, dy, R);
+      if (t < R) { var hx = rob.x + dx * t, hy = rob.y + dy * t; out.push([hx, hy]); if (hx > 2 && hx < W - 2 && hy > 2 && hy < H - 2) pts.push({ x: hx, y: hy, t: now }); }
+    }
+    lastScan = out;
+  }
+
+  var lastScanT = -1e9;
+  function step(now, dt) {
+    var speed = 70 * Math.max(.7, Math.min(W, H) / 800);
+    s += speed * dt / 1000;
+    var p = posAt(s); rob.x = p.x; rob.y = p.y; rob.a = p.a;
+    if (now - lastScanT >= 1000 / HZ) { scan(now); lastScanT = now; }
+    var cut = now - MAXAGE, k = 0;
+    while (k < pts.length && pts[k].t < cut) k++;
+    if (k) pts.splice(0, k);
+  }
+
+  function drawFrame() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (stat) ctx.drawImage(stat, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var i, p, age;
+    /* rays of the latest scan */
+    ctx.strokeStyle = colors.red; ctx.globalAlpha = .13; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (i = 0; i < lastScan.length; i++) { ctx.moveTo(rob.x, rob.y); ctx.lineTo(lastScan[i][0], lastScan[i][1]); }
+    ctx.stroke();
+    /* point cloud in age buckets */
+    var buckets = [[350, colors.red, .95], [2500, colors.fg, .6], [4500, colors.fg, .3], [MAXAGE, colors.fg, .13]], b, lo = 0;
+    for (b = 0; b < buckets.length; b++) {
+      ctx.fillStyle = buckets[b][1]; ctx.globalAlpha = buckets[b][2];
+      ctx.beginPath();
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i]; age = T - p.t;
+        if (age >= lo && age < buckets[b][0]) ctx.rect(p.x - 1, p.y - 1, 2, 2);
+      }
+      ctx.fill();
+      lo = buckets[b][0];
+    }
+    /* robot */
+    ctx.globalAlpha = 1; ctx.fillStyle = colors.red;
+    ctx.beginPath(); ctx.arc(rob.x, rob.y, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = colors.red; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(rob.x, rob.y); ctx.lineTo(rob.x + Math.cos(rob.a) * 14, rob.y + Math.sin(rob.a) * 14); ctx.stroke();
+    ctx.globalAlpha = .35; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(rob.x, rob.y, 11 + 5 * Math.sin(T / 400), 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  var prev = 0, running = false;
+  function loop(ts) {
+    if (!prev) prev = ts;
+    var dt = Math.min(ts - prev, 60); prev = ts; T += dt;
+    step(T, dt); drawFrame();
+    requestAnimationFrame(loop);
+  }
+
+  var rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { layout(); readColorsOnly(); if (reduce) warm(); }, 150);
+  });
+  function readColorsOnly() { var cs = getComputedStyle(root); colors.fg = cs.getPropertyValue('--fg').trim() || colors.fg; colors.red = cs.getPropertyValue('--red').trim() || colors.red; colors.grid = cs.getPropertyValue('--grid').trim() || colors.grid; buildStatic(); }
+
+  function warm() { for (var t = 0; t <= 6000; t += 100) { T = t; step(T, 100); } drawFrame(); }
+
+  layout(); readColorsOnly();
+  if (reduce) { s = plen * 0.1; warm(); var cap = document.getElementById('cap'); if (cap) cap.lastChild.nodeValue = 'Background: a still frame of a simulated 2D LiDAR scan of a warehouse (animation paused by your motion settings).'; } else { requestAnimationFrame(loop); }
+})();
+</script>
+</body>
+</html>
