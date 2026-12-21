@@ -359,11 +359,12 @@
           <article class="detail" id="p-ec" role="tabpanel" aria-labelledby="t-ec">
             <p class="dmeta">Personal project · Dec 2026 · Simulation only</p>
             <h3>Equipment Controller Simulator</h3>
-            <p class="sum">A multithreaded controller for a simulated 3-axis robot, inspired by semiconductor equipment software. It has a command queue, a six-state state machine, a TCP/JSON interface, fault injection with retry, and structured logging. It is tested on Linux and Windows in CI.</p>
+            <p class="sum">A multithreaded Python controller for a simulated 3-axis robot, with a TCP interface, fault injection and automatic recovery. It includes a C++17 version of the driver and state machine. The 153 Python and 13 C++ tests run in CI on Linux and Windows.</p>
+            <div class="media paper"><img src="https://raw.githubusercontent.com/vishal-sasikumar/equipment-controller-sim/main/docs/robot.gif" alt="Animation of the simulated 3-axis robot moving under the controller" loading="lazy" style="display:block;width:100%;height:auto"></div>
             <div class="figs">
               <div><b>153</b><span>Python tests</span></div>
               <div><b>13</b><span>C++ tests (driver and state machine)</span></div>
-              <div><b>120 → 0.11</b><span>seconds for the Windows shutdown test, before and after the fix</span></div>
+              <div><b>120 s → 0.11 s</b><span>Windows shutdown test after the fix</span></div>
             </div>
             <ul class="res">
               <li>Abort cannot miss a command: each command carries a generation number and an abort raises it</li>
@@ -371,7 +372,7 @@
               <li>Injected collisions, timeouts and dropped commands, with up to 2 automatic retries</li>
             </ul>
             <p class="note"><b>Limit:</b> this is a pure simulation with a constant-speed robot model and no hardware. It uses its own JSON protocol, not SECS/GEM, and the C++ version covers only the driver and state machine.</p>
-            <ul class="tags"><li>Python</li><li>C++17</li><li>TCP sockets</li><li>multithreading</li><li>pytest</li><li>GoogleTest</li><li>GitHub Actions</li></ul>
+            <ul class="tags"><li>Python</li><li>C++17</li><li>TCP sockets</li><li>multithreading</li><li>pytest</li><li>GoogleTest</li><li>CMake</li><li>GitHub Actions</li></ul>
             <p class="links"><a href="https://github.com/vishal-sasikumar/equipment-controller-sim">Code on GitHub ↗</a></p>
           </article>
         </div>
