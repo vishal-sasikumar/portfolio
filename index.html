@@ -259,6 +259,7 @@
           <button role="tab" id="t-llm" aria-controls="p-llm" aria-selected="false" tabindex="-1"><span class="n">03</span><span><span class="t">LLM-Driven Robot Manipulation</span><span class="m">ASU RAS 545 · 2025</span></span></button>
           <button role="tab" id="t-dn" aria-controls="p-dn" aria-selected="false" tabindex="-1"><span class="n">04</span><span><span class="t">Denso VS050 Digital Twin</span><span class="m">ASU RAS 545 · 2025</span></span></button>
           <button role="tab" id="t-sd" aria-controls="p-sd" aria-selected="false" tabindex="-1"><span class="n">05</span><span><span class="t">Semantic Robot Defense</span><span class="m">ASU CSE 573 · Team of 5</span></span></button>
+          <button role="tab" id="t-ec" aria-controls="p-ec" aria-selected="false" tabindex="-1"><span class="n">06</span><span><span class="t">Equipment Controller Simulator</span><span class="m">Personal · Dec 2026</span></span></button>
         </div>
 
         <div>
@@ -354,6 +355,25 @@
             <ul class="tags"><li>RDF/OWL</li><li>SPARQL</li><li>LLM safety</li><li>red teaming</li><li>Python</li></ul>
             <p class="links"><span>Repository coming soon</span></p>
           </article>
+
+          <article class="detail" id="p-ec" role="tabpanel" aria-labelledby="t-ec">
+            <p class="dmeta">Personal project · Dec 2026 · Simulation only</p>
+            <h3>Equipment Controller Simulator</h3>
+            <p class="sum">A multithreaded controller for a simulated 3-axis robot, inspired by semiconductor equipment software. It has a command queue, a six-state state machine, a TCP/JSON interface, fault injection with retry, and structured logging. It is tested on Linux and Windows in CI.</p>
+            <div class="figs">
+              <div><b>153</b><span>Python tests</span></div>
+              <div><b>13</b><span>C++ tests (driver and state machine)</span></div>
+              <div><b>120 → 0.11</b><span>seconds for the Windows shutdown test, before and after the fix</span></div>
+            </div>
+            <ul class="res">
+              <li>Abort cannot miss a command: each command carries a generation number and an abort raises it</li>
+              <li>Multiple TCP clients over JSON lines, with abort and pause bypassing the command queue</li>
+              <li>Injected collisions, timeouts and dropped commands, with up to 2 automatic retries</li>
+            </ul>
+            <p class="note"><b>Limit:</b> this is a pure simulation with a constant-speed robot model and no hardware. It uses its own JSON protocol, not SECS/GEM, and the C++ version covers only the driver and state machine.</p>
+            <ul class="tags"><li>Python</li><li>C++17</li><li>TCP sockets</li><li>multithreading</li><li>pytest</li><li>GoogleTest</li><li>GitHub Actions</li></ul>
+            <p class="links"><a href="https://github.com/vishal-sasikumar/equipment-controller-sim">Code on GitHub ↗</a></p>
+          </article>
         </div>
       </div>
     </div>
@@ -438,7 +458,7 @@
         <div class="skill"><dt>AI &amp; perception</dt><dd>YOLOv8, OpenCV, PyTorch, TensorFlow, CNNs</dd></div>
         <div class="skill"><dt>LLM &amp; agents</dt><dd>Gemini 2.5 Flash, tool-augmented LLMs, agentic AI</dd></div>
         <div class="skill"><dt>Planning</dt><dd>PDDL, STRIPS, Fast Downward, A*, Minimax</dd></div>
-        <div class="skill"><dt>Languages &amp; infra</dt><dd>Python, C++, MATLAB, JavaScript, HTML, CSS, Linux, Ubuntu</dd></div>
+        <div class="skill"><dt>Languages &amp; infra</dt><dd>Python, C++, MATLAB, JavaScript, HTML, CSS, Linux, Ubuntu, pytest, GitHub Actions CI, TCP sockets, multithreading</dd></div>
       </dl>
     </div>
   </section>
